@@ -36,6 +36,12 @@ jobs:
             echo "::error::$SLUG.php says Version $version, but the tag is $TAG"
             exit 1
           fi
+          # From 1.1.0 the version is also a constant; older tags don't have it.
+          constant=$(sed -nE "s/.*define\( *'WPCB2_CLI_VERSION', *'([^']+)'.*/\1/p" "$SLUG.php")
+          if [ -n "$constant" ] && [ "$constant" != "$version" ]; then
+            echo "::error::WPCB2_CLI_VERSION is $constant, but the Version header is $version"
+            exit 1
+          fi
 
       - name: Build zip
         run: |
