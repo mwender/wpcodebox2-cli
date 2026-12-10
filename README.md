@@ -16,9 +16,23 @@ composer require wenmark/wpcodebox2-cli
 
 With `composer/installers`, it installs to your plugins directory as `wpcodebox2-cli/`. Activate it with `wp plugin activate wpcodebox2-cli`.
 
+### WP-CLI (standard WordPress)
+
+Each release has a `wpcodebox2-cli.zip` attached, so this always installs the latest version:
+
+```bash
+wp plugin install https://github.com/mwender/wpcodebox2-cli/releases/latest/download/wpcodebox2-cli.zip --activate
+```
+
+To install a specific version, use `.../releases/download/v1.0.1/wpcodebox2-cli.zip`. Running the same command with `--force` updates an existing install.
+
 ### Manual
 
-Copy this folder into `wp-content/plugins/wpcodebox2-cli/` and activate it.
+Download `wpcodebox2-cli.zip` from the [latest release](https://github.com/mwender/wpcodebox2-cli/releases/latest), unzip it into `wp-content/plugins/`, and activate it.
+
+## Releasing
+
+Bump `Version:` in `wpcodebox2-cli.php`, then publish a GitHub release tagged `v<version>`. The release workflow checks that the tag matches the plugin version, builds the zip from `.distignore`, and attaches it to the release. Packagist picks up the new tag on its own.
 
 ## Commands
 

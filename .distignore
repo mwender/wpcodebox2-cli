@@ -1,0 +1,10 @@
+/.git
+/.github
+/.distignore
+/.gitignore
+/composer.json
+/snippets
+/vendor
+/AGENTS.md
+/CLAUDE.md
+.DS_Store
